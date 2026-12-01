@@ -29,6 +29,7 @@ import {
 } from '../../../interfaces/snackbar.interface.ts';
 import CloseSnackbar from '../../../components/Snackbar/CloseSnackbar.tsx';
 import StandardDialogTitle from '../../../components/Dialog/StandardDialogTitle.tsx';
+import { notifyEhrUiDone } from '../../../utils/smartWebMessaging.ts';
 
 export interface SaveAsFinalOnlyDialogProps {
   open: boolean;
@@ -100,6 +101,10 @@ function SaveAsFinalOnlyDialog(props: SaveAsFinalOnlyDialogProps) {
       variant: 'success',
       action: <CloseSnackbar variant="success" />
     });
+
+    // Tell the EHR we are done, so it can pick the saved response up. Not awaited, the EHR's
+    // response does not change anything here
+    void notifyEhrUiDone(smartClient);
 
     handleCloseWithNavigation();
   }

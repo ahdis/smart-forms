@@ -20,6 +20,7 @@ This is the ahdis fork of [aehrc/smart-forms](https://github.com/aehrc/smart-for
 - app: show `$validate` errors and a "Copy JSON" button in the write-back dialog (only with `showDeveloperMessages`, which our deployed `config.json` sets to `true`), until upstream PR #2135 is merged.
 - app: `Cache-Control` headers in the nginx `default.conf` (`no-cache` for `index.html`/`config.json`, `immutable` for `/assets/`), until upstream PR #2187 is merged.
 - sdc-populate: populate answers from `answerOption.initialSelected` (issue #2195), until upstream PR #2196 is merged.
+- app: SMART Web Messaging sender (`apps/smart-forms-app/src/utils/smartWebMessaging.ts`). A successful save as final posts `ui.done` to the EHR that launched the app, which lets the EHR refresh the DocumentReference it has just been given. Only active when the token response carries `smart_web_messaging_handle` and `smart_web_messaging_origin`.
 
 ## Syncing with upstream
 

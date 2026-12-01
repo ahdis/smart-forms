@@ -31,6 +31,7 @@ import { HEADERS } from '../../../api/headers.ts';
 import WriteBackBundleSelectorDialog from './WriteBackBundleSelectorDialog.tsx';
 import type { SavingWriteBackMode } from '../../renderer/utils/extract.ts';
 import { responseIsOperationOutcome } from '../../../utils/operationOutcome.ts';
+import { notifyEhrUiDone } from '../../../utils/smartWebMessaging.ts';
 
 export interface SaveAsFinalWriteBackDialogProps {
   dialogOpen: boolean;
@@ -110,6 +111,10 @@ function SaveAsFinalWriteBackDialog(props: SaveAsFinalWriteBackDialogProps) {
       action: <CloseSnackbar variant="success" />
     });
 
+    // Tell the EHR we are done, so it can pick the saved response up. Not awaited, the EHR's
+    // response does not change anything here
+    void notifyEhrUiDone(smartClient);
+
     handleCloseWithNavigation();
   }
 
@@ -172,6 +177,11 @@ function SaveAsFinalWriteBackDialog(props: SaveAsFinalWriteBackDialogProps) {
       preventDuplicate: true,
       action: <CloseSnackbar variant="success" />
     });
+
+    // Tell the EHR we are done, so it can pick up what was written back, e.g. a new
+    // DocumentReference. Not awaited, the EHR's response does not change anything here
+    void notifyEhrUiDone(smartClient);
+
     handleCloseWithNavigation();
   }
 

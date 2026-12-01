@@ -87,6 +87,10 @@ export const ENABLE_BUNDLE_VALIDATION_CONTEXT_KEY =
 export interface tokenResponseCustomised extends fhirclient.TokenResponse {
   fhirContext?: FhirContext[];
   intent?: string;
+  // SMART Web Messaging (http://hl7.org/fhir/uv/smart-web-messaging/), present when the EHR
+  // granted a messaging/* scope. See utils/smartWebMessaging.ts
+  smart_web_messaging_handle?: string;
+  smart_web_messaging_origin?: string;
   'https://smartforms.csiro.au/smart-app-launch/extra-context/disable-writeback-selection'?:
     | boolean
     | string;
